@@ -1,0 +1,442 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitFlow - Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --surface: #12121a;
+            --surface2: #1a1a26;
+            --border: rgba(255,255,255,0.06);
+            --text: #f0f0ff;
+            --text-muted: #6b6b8a;
+            --accent: #7c6bff;
+            --accent3: #6bffd4;
+            --gold: #ffd166;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .nav-bar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 32px;
+            margin-bottom: 32px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), var(--accent3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-link {
+            padding: 10px 20px;
+            border-radius: 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: var(--surface2);
+            color: var(--text);
+        }
+
+        .nav-link.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: var(--surface2);
+            border-radius: 50px;
+            padding: 8px 20px;
+        }
+
+        .level-badge {
+            background: var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .points-badge {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        h1 { margin-bottom: 32px; }
+
+        .profile-header {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 32px;
+            margin-bottom: 24px;
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--accent), var(--accent3));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .profile-name {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .profile-meta {
+            color: var(--text-muted);
+            display: flex;
+            gap: 16px;
+        }
+
+        .settings-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .settings-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .settings-item:last-child {
+            border-bottom: none;
+        }
+
+        .toggle-switch {
+            width: 50px;
+            height: 26px;
+            background: var(--surface2);
+            border-radius: 13px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .toggle-switch.active {
+            background: var(--accent);
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 11px;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.2s;
+        }
+
+        .toggle-switch.active::after {
+            transform: translateX(24px);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 16px;
+            background: var(--surface2);
+            border-radius: 16px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .danger-zone {
+            border-color: rgba(255, 107, 107, 0.3);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary {
+            background: var(--surface2);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background: var(--surface);
+        }
+
+        .btn-danger {
+            background: rgba(255, 107, 107, 0.1);
+            color: #ff6b6b;
+        }
+
+        .btn-danger:hover {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
+        }
+
+        .toast {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 20px;
+            margin-top: 8px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a href="/" class="logo">HabitFlow</a>
+            <div class="nav-links">
+                <a href="/" class="nav-link">🏠 Dashboard</a>
+                <a href="/habits.html" class="nav-link">📋 Habits</a>
+                <a href="/analytics.html" class="nav-link">📊 Analytics</a>
+                <a href="/achievements.html" class="nav-link">🏆 Achievements</a>
+                <a href="/profile.html" class="nav-link active">👤 Profile</a>
+            </div>
+            <div class="user-info">
+                <span class="level-badge" id="levelDisplay">Lv. 1</span>
+                <span class="points-badge" id="pointsDisplay">0 ⚡</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <h1>👤 Profile</h1>
+
+        <div class="profile-header">
+            <div class="profile-avatar">👤</div>
+            <div>
+                <div class="profile-name" id="username">HabitHero</div>
+                <div class="profile-meta">
+                    <span>Member since <span id="memberSince">Feb 2026</span></span>
+                    <span>•</span>
+                    <span><span id="totalHabits">0</span> habits</span>
+                    <span>•</span>
+                    <span><span id="totalCompletions">0</span> completions</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h3 style="margin-bottom: 16px;">📊 Your Stats</h3>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number" id="statLevel">1</div>
+                    <div>Level</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="statPoints">0</div>
+                    <div>Points</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="statBadges">0</div>
+                    <div>Badges</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="statStreak">0</div>
+                    <div>Best Streak</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h3 style="margin-bottom: 16px;">⚙️ Settings</h3>
+            
+            <div class="settings-item">
+                <div>
+                    <div style="font-weight: 600;">Email Notifications</div>
+                    <div style="font-size: 14px; color: var(--text-muted);">Daily reminders</div>
+                </div>
+                <div class="toggle-switch" onclick="toggleSetting('email')" id="emailToggle"></div>
+            </div>
+
+            <div class="settings-item">
+                <div>
+                    <div style="font-weight: 600;">Push Notifications</div>
+                    <div style="font-size: 14px; color: var(--text-muted);">Browser notifications</div>
+                </div>
+                <div class="toggle-switch" onclick="toggleSetting('push')" id="pushToggle"></div>
+            </div>
+
+            <div class="settings-item">
+                <div>
+                    <div style="font-weight: 600;">Weekly Report</div>
+                    <div style="font-size: 14px; color: var(--text-muted);">Summary every Monday</div>
+                </div>
+                <div class="toggle-switch" onclick="toggleSetting('weekly')" id="weeklyToggle"></div>
+            </div>
+        </div>
+
+        <div class="settings-section danger-zone">
+            <h3 style="margin-bottom: 16px; color: #ff6b6b;">⚠️ Danger Zone</h3>
+            
+            <div style="display: flex; gap: 16px;">
+                <button class="btn btn-secondary" style="flex: 1;" onclick="exportData()">📥 Export Data</button>
+                <button class="btn btn-danger" style="flex: 1;" onclick="resetData()">🔄 Reset Progress</button>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', loadProfile);
+
+        async function loadProfile() {
+            try {
+                const [habitsRes, statsRes] = await Promise.all([
+                    fetch('/api/habits'),
+                    fetch('/api/stats')
+                ]);
+
+                const habits = await habitsRes.json();
+                const stats = await statsRes.json();
+                const user = stats.user || { level: 1, totalPoints: 0, badges: [] };
+
+                // Update displays
+                document.getElementById('levelDisplay').textContent = `Lv. ${user.level || 1}`;
+                document.getElementById('pointsDisplay').textContent = `${user.totalPoints || 0} ⚡`;
+                
+                document.getElementById('statLevel').textContent = user.level || 1;
+                document.getElementById('statPoints').textContent = user.totalPoints || 0;
+                document.getElementById('statBadges').textContent = (user.badges || []).length;
+                
+                const bestStreak = Math.max(...habits.map(h => h.longestStreak || 0), 0);
+                document.getElementById('statStreak').textContent = bestStreak;
+                
+                const totalCompletions = habits.reduce((sum, h) => sum + (h.completedDates?.length || 0), 0);
+                document.getElementById('totalHabits').textContent = habits.length;
+                document.getElementById('totalCompletions').textContent = totalCompletions;
+
+                // Load settings from localStorage
+                loadSettings();
+
+            } catch (error) {
+                console.error('Error loading profile:', error);
+            }
+        }
+
+        function loadSettings() {
+            const emailEnabled = localStorage.getItem('emailNotifications') === 'true';
+            const pushEnabled = localStorage.getItem('pushNotifications') === 'true';
+            const weeklyEnabled = localStorage.getItem('weeklyReport') === 'true';
+
+            document.getElementById('emailToggle').classList.toggle('active', emailEnabled);
+            document.getElementById('pushToggle').classList.toggle('active', pushEnabled);
+            document.getElementById('weeklyToggle').classList.toggle('active', weeklyEnabled);
+        }
+
+        function toggleSetting(setting) {
+            const toggle = document.getElementById(setting + 'Toggle');
+            const isActive = toggle.classList.contains('active');
+            
+            toggle.classList.toggle('active');
+            localStorage.setItem(setting + 'Notifications', !isActive);
+            
+            showToast('✅', `${setting} notifications ${!isActive ? 'enabled' : 'disabled'}`);
+        }
+
+        function exportData() {
+            showToast('📥', 'Export feature coming soon!');
+        }
+
+        function resetData() {
+            if (confirm('Are you sure? This will reset all your progress!')) {
+                showToast('🔄', 'Reset feature coming soon!');
+            }
+        }
+
+        function showToast(icon, message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<span>${icon} ${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        window.toggleSetting = toggleSetting;
+        window.exportData = exportData;
+        window.resetData = resetData;
+    </script>
+</body>
+</html>

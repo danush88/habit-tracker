@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitFlow - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --surface: #12121a;
+            --surface2: #1a1a26;
+            --border: rgba(255,255,255,0.06);
+            --text: #f0f0ff;
+            --text-muted: #6b6b8a;
+            --accent: #7c6bff;
+            --accent2: #ff6b9d;
+            --accent3: #6bffd4;
+            --gold: #ffd166;
+            --glow: rgba(124, 107, 255, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+        }
+
+        .app { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+
+        /* Navigation */
+        .nav-bar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 32px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            margin-bottom: 32px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), var(--accent3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-link {
+            padding: 10px 20px;
+            border-radius: 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: var(--surface2);
+            color: var(--text);
+        }
+
+        .nav-link.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: var(--surface2);
+            border-radius: 50px;
+            padding: 8px 20px;
+        }
+
+        .level-badge {
+            background: var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .points-badge {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+        }
+
+        .stat-icon { font-size: 24px; margin-bottom: 8px; }
+        .stat-value { font-size: 32px; font-weight: 700; margin: 8px 0; }
+        .stat-label { color: var(--text-muted); font-size: 14px; }
+
+        /* Main Layout */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 24px;
+        }
+
+        /* Habits List */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, var(--accent), #9c8bff);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px var(--glow);
+        }
+
+        .habits-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .habit-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.2s;
+        }
+
+        .habit-card:hover {
+            transform: translateX(4px);
+            border-color: var(--accent);
+        }
+
+        .habit-card.completed {
+            border-color: var(--accent3);
+            background: rgba(107, 255, 212, 0.05);
+        }
+
+        .habit-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            background: var(--surface2);
+        }
+
+        .habit-info {
+            flex: 1;
+        }
+
+        .habit-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .habit-meta {
+            display: flex;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .streak-badge {
+            background: rgba(255, 209, 102, 0.1);
+            color: var(--gold);
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            width: 150px;
+            height: 6px;
+            background: var(--surface2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 10px;
+            transition: width 0.3s;
+        }
+
+        .check-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.2s;
+        }
+
+        .check-btn.completed {
+            background: var(--accent3);
+            border-color: var(--accent3);
+            color: var(--bg);
+        }
+
+        .delete-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 8px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .habit-card:hover .delete-btn {
+            opacity: 1;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px;
+        }
+
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .badge {
+            background: var(--surface2);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge.locked {
+            opacity: 0.3;
+            filter: grayscale(1);
+        }
+
+        .week-chart {
+            display: flex;
+            gap: 8px;
+            height: 80px;
+            align-items: flex-end;
+            margin-top: 16px;
+        }
+
+        .week-bar {
+            flex: 1;
+            background: var(--surface2);
+            border-radius: 6px 6px 0 0;
+            height: 100%;
+            position: relative;
+        }
+
+        .week-bar-fill {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: linear-gradient(to top, var(--accent), var(--accent3));
+            border-radius: 6px 6px 0 0;
+            transition: height 0.3s;
+        }
+
+        .week-day {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .insight-item {
+            background: var(--surface2);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .insight-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--accent3);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--surface);
+            border-radius: 24px;
+            padding: 32px;
+            width: 90%;
+            max-width: 500px;
+            border: 1px solid var(--border);
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 12px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            font-size: 15px;
+        }
+
+        .icon-picker {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .icon-option {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--surface2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .icon-option.selected {
+            border-color: var(--accent);
+        }
+
+        .color-picker {
+            display: flex;
+            gap: 8px;
+        }
+
+        .color-option {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+
+        .color-option.selected {
+            border-color: white;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: linear-gradient(135deg, var(--accent), #9c8bff);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            background: var(--surface2);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
+        }
+
+        .toast {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 20px;
+            margin-top: 8px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 48px;
+            color: var(--text-muted);
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a href="/" class="logo">HabitFlow</a>
+            <div class="nav-links">
+                <a href="/" class="nav-link active">🏠 Dashboard</a>
+                <a href="/habits.html" class="nav-link">📋 Habits</a>
+                <a href="/analytics.html" class="nav-link">📊 Analytics</a>
+                <a href="/achievements.html" class="nav-link">🏆 Achievements</a>
+                <a href="/profile.html" class="nav-link">👤 Profile</a>
+            </div>
+            <div class="user-info">
+                <span class="level-badge" id="levelDisplay">Lv. 1</span>
+                <span class="points-badge" id="pointsDisplay">0 ⚡</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="app">
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-value" id="totalHabits">0</div>
+                <div class="stat-label">Total Habits</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-value" id="completedToday">0</div>
+                <div class="stat-label">Done Today</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-value" id="bestStreak">0</div>
+                <div class="stat-label">Best Streak</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-value" id="avgCompletion">0%</div>
+                <div class="stat-label">Avg. Completion</div>
+            </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Habits Column -->
+            <div>
+                <div class="section-header">
+                    <h2>My Habits</h2>
+                    <button class="btn-add" onclick="openModal()">+ New Habit</button>
+                </div>
+                <div class="habits-list" id="habitsList">
+                    <div class="empty-state">
+                        <div class="empty-icon">🌱</div>
+                        <div>Loading habits...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Badges -->
+                <div class="card">
+                    <div class="card-title">🏅 Badges</div>
+                    <div class="badges-grid" id="badgesGrid">
+                        <div class="badge locked">🏆 Century</div>
+                        <div class="badge locked">🔥 Week Warrior</div>
+                        <div class="badge locked">⚡ High Five</div>
+                        <div class="badge locked">💎 Monthly</div>
+                        <div class="badge locked">👑 Grand</div>
+                        <div class="badge locked">🌟 Century🔥</div>
+                    </div>
+                </div>
+
+                <!-- Weekly Chart -->
+                <div class="card">
+                    <div class="card-title">📅 This Week</div>
+                    <div class="week-chart" id="weekChart"></div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 8px;">
+                        <span class="week-day">Mon</span>
+                        <span class="week-day">Tue</span>
+                        <span class="week-day">Wed</span>
+                        <span class="week-day">Thu</span>
+                        <span class="week-day">Fri</span>
+                        <span class="week-day">Sat</span>
+                        <span class="week-day">Sun</span>
+                    </div>
+                </div>
+
+                <!-- Insights -->
+                <div class="card">
+                    <div class="card-title">💡 Smart Insights</div>
+                    <div id="insightsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Habit Modal -->
+    <div class="modal-overlay" id="habitModal">
+        <div class="modal">
+            <h2 class="modal-title">✨ Create New Habit</h2>
+            
+            <div class="form-group">
+                <label class="form-label">Habit Name</label>
+                <input type="text" class="form-input" id="habitName" placeholder="e.g., Morning Run">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Description</label>
+                <input type="text" class="form-input" id="habitDesc" placeholder="Describe your habit">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Category</label>
+                <select class="form-select" id="habitCategory">
+                    <option value="health">🩺 Health</option>
+                    <option value="fitness">💪 Fitness</option>
+                    <option value="mindfulness">🧘 Mindfulness</option>
+                    <option value="learning">📚 Learning</option>
+                    <option value="productivity">⚡ Productivity</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Icon</label>
+                <div class="icon-picker" id="iconPicker"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Color</label>
+                <div class="color-picker" id="colorPicker"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Target (days/week)</label>
+                <input type="number" class="form-input" id="habitTarget" min="1" max="7" value="7">
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn-primary" onclick="saveHabit()">Create Habit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // ==================== GLOBAL VARIABLES ====================
+        let habits = [];
+        let userData = {};
+        let selectedIcon = '📝';
+        let selectedColor = '#7c6bff';
+
+        const icons = ['📝', '🏃', '💪', '🧘', '📚', '💧', '🥗', '😴', '🎯', '💻', '🎨', '🎵', '🌿', '🔥', '⚡', '🌅', '🏋️', '🚴'];
+        const colors = ['#7c6bff', '#ff6b9d', '#6bffd4', '#ffd166', '#ff8c42', '#a8e6cf', '#ff6b6b'];
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Page loaded, initializing...');
+            
+            // Setup icon picker
+            const iconPicker = document.getElementById('iconPicker');
+            icons.forEach(icon => {
+                const el = document.createElement('div');
+                el.className = 'icon-option';
+                el.textContent = icon;
+                el.onclick = () => {
+                    document.querySelectorAll('.icon-option').forEach(e => e.classList.remove('selected'));
+                    el.classList.add('selected');
+                    selectedIcon = icon;
+                };
+                iconPicker.appendChild(el);
+            });
+            if (iconPicker.firstChild) iconPicker.firstChild.classList.add('selected');
+
+            // Setup color picker
+            const colorPicker = document.getElementById('colorPicker');
+            colors.forEach(color => {
+                const el = document.createElement('div');
+                el.className = 'color-option';
+                el.style.background = color;
+                el.dataset.color = color;
+                el.onclick = () => {
+                    document.querySelectorAll('.color-option').forEach(e => e.classList.remove('selected'));
+                    el.classList.add('selected');
+                    selectedColor = color;
+                };
+                colorPicker.appendChild(el);
+            });
+            if (colorPicker.firstChild) colorPicker.firstChild.classList.add('selected');
+
+            // Load data
+            loadAll();
+            buildWeekChart();
+        });
+
+        // ==================== DATA LOADING ====================
+        async function loadAll() {
+            try {
+                await Promise.all([loadHabits(), loadStats(), loadInsights()]);
+            } catch (error) {
+                console.error('Error loading data:', error);
+                showToast('❌', 'Failed to load data');
+            }
+        }
+
+        async function loadHabits() {
+            try {
+                const res = await fetch('/api/habits');
+                if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+                habits = await res.json();
+                renderHabits();
+                updateWeekChart();
+            } catch (error) {
+                console.error('Error loading habits:', error);
+                document.getElementById('habitsList').innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">❌</div>
+                        <div>Failed to load habits. Is the server running?</div>
+                    </div>
+                `;
+            }
+        }
+
+        async function loadStats() {
+            try {
+                const res = await fetch('/api/stats');
+                if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+                const stats = await res.json();
+                
+                document.getElementById('totalHabits').textContent = stats.totalHabits || 0;
+                document.getElementById('completedToday').textContent = stats.completedToday || 0;
+                document.getElementById('bestStreak').textContent = stats.bestStreak || 0;
+                document.getElementById('avgCompletion').textContent = Math.round(stats.avgCompletion || 0) + '%';
+                
+                if (stats.user) {
+                    userData = stats.user;
+                    document.getElementById('levelDisplay').textContent = `Lv. ${stats.user.level || 1}`;
+                    document.getElementById('pointsDisplay').textContent = `${stats.user.totalPoints || 0} ⚡`;
+                    renderBadges(stats.user.badges || []);
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        async function loadInsights() {
+            try {
+                const res = await fetch('/api/insights');
+                if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+                const insights = await res.json();
+                renderInsights(insights);
+            } catch (error) {
+                console.error('Error loading insights:', error);
+            }
+        }
+
+        // ==================== RENDERING FUNCTIONS ====================
+        function renderHabits() {
+            const list = document.getElementById('habitsList');
+            
+            if (!habits || habits.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">🌱</div>
+                        <div>No habits yet. Click "New Habit" to create one!</div>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = habits.map(habit => `
+                <div class="habit-card ${habit.completedToday ? 'completed' : ''}">
+                    <div class="habit-icon" style="background: ${habit.color}20; color: ${habit.color}">
+                        ${habit.icon || '📝'}
+                    </div>
+                    <div class="habit-info">
+                        <div class="habit-name">${habit.name}</div>
+                        <div class="habit-meta">
+                            <span>${habit.category || 'other'}</span>
+                            ${habit.currentStreak > 0 ? `<span class="streak-badge">🔥 ${habit.currentStreak} day streak</span>` : ''}
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${Math.min(100, ((habit.weeklyCompletions || 0)/(habit.targetDays || 7))*100)}%"></div>
+                        </div>
+                    </div>
+                    <button class="check-btn ${habit.completedToday ? 'completed' : ''}" onclick="toggleHabit('${habit.id}', event)">
+                        ${habit.completedToday ? '✓' : '○'}
+                    </button>
+                    <button class="delete-btn" onclick="deleteHabit('${habit.id}', event)">🗑️</button>
+                </div>
+            `).join('');
+        }
+
+        function renderBadges(badges) {
+            const allBadges = ['CENTURY', 'WEEK_WARRIOR', 'HIGH_FIVE', 'MONTHLY_MASTER', 'GRAND', 'CENTURY_STREAK'];
+            const badgeNames = {
+                'CENTURY': '🏆 Century',
+                'WEEK_WARRIOR': '🔥 Week Warrior',
+                'HIGH_FIVE': '⚡ High Five',
+                'MONTHLY_MASTER': '💎 Monthly',
+                'GRAND': '👑 Grand',
+                'CENTURY_STREAK': '🌟 Century🔥'
+            };
+
+            const grid = document.getElementById('badgesGrid');
+            grid.innerHTML = allBadges.map(badge => `
+                <div class="badge ${badges.includes(badge) ? '' : 'locked'}">${badgeNames[badge]}</div>
+            `).join('');
+        }
+
+        function renderInsights(insights) {
+            const list = document.getElementById('insightsList');
+            
+            if (!insights || insights.length === 0) {
+                list.innerHTML = '<div class="insight-item">No insights yet. Complete some habits!</div>';
+                return;
+            }
+
+            list.innerHTML = insights.map(insight => `
+                <div class="insight-item">
+                    <div class="insight-title">${insight.icon || '💡'} ${insight.title || 'Insight'}</div>
+                    <div>${insight.message || ''}</div>
+                </div>
+            `).join('');
+        }
+
+        function buildWeekChart() {
+            const chart = document.getElementById('weekChart');
+            if (!chart) return;
+            
+            chart.innerHTML = '';
+            for (let i = 0; i < 7; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'week-bar';
+                bar.innerHTML = '<div class="week-bar-fill" style="height: 0%"></div>';
+                chart.appendChild(bar);
+            }
+        }
+
+        function updateWeekChart() {
+            if (!habits || habits.length === 0) return;
+
+            const bars = document.querySelectorAll('.week-bar-fill');
+            const today = new Date();
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            
+            for (let i = 0; i < 7; i++) {
+                const date = new Date(today);
+                date.setDate(today.getDate() - today.getDay() + i);
+                const dateStr = date.toISOString().split('T')[0];
+                
+                const completed = habits.filter(h => h.completedDates && h.completedDates.includes(dateStr)).length;
+                const percentage = habits.length > 0 ? (completed / habits.length) * 100 : 0;
+                
+                if (bars[i]) {
+                    bars[i].style.height = percentage + '%';
+                }
+            }
+        }
+
+        // ==================== HABIT ACTIONS ====================
+        async function toggleHabit(id, event) {
+            event.stopPropagation();
+            try {
+                const res = await fetch('/api/habits/toggle/' + id, { 
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+                
+                const data = await res.json();
+                
+                // Update habit in array
+                const index = habits.findIndex(h => h.id === id);
+                if (index >= 0 && data.habit) {
+                    habits[index] = data.habit;
+                }
+
+                renderHabits();
+                updateWeekChart();
+                await loadStats(); // Reload stats to update points
+                await loadInsights();
+
+                if (data.completed) {
+                    showToast('✅', data.habit.name + ' completed!', data.pointsEarned > 0 ? '+' + data.pointsEarned + ' pts' : null);
+                    spawnSparkles(event);
+                } else {
+                    showToast('↩️', 'Unmarked: ' + data.habit.name);
+                }
+
+            } catch (error) {
+                console.error('Error toggling habit:', error);
+                showToast('❌', 'Failed to toggle habit');
+            }
+        }
+
+        async function deleteHabit(id, event) {
+            event.stopPropagation();
+            if (!confirm('Delete this habit?')) return;
+
+            try {
+                const res = await fetch('/api/habits/' + id, { 
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+
+                habits = habits.filter(h => h.id !== id);
+                renderHabits();
+                updateWeekChart();
+                await loadStats();
+                await loadInsights();
+                
+                showToast('🗑️', 'Habit deleted');
+
+            } catch (error) {
+                console.error('Error deleting habit:', error);
+                showToast('❌', 'Failed to delete habit');
+            }
+        }
+
+        async function saveHabit() {
+            const name = document.getElementById('habitName').value.trim();
+            if (!name) {
+                showToast('⚠️', 'Please enter a habit name');
+                return;
+            }
+
+            const habit = {
+                name: name,
+                description: document.getElementById('habitDesc').value.trim(),
+                category: document.getElementById('habitCategory').value,
+                icon: selectedIcon,
+                color: selectedColor,
+                targetDays: parseInt(document.getElementById('habitTarget').value) || 7,
+                completedDates: []
+            };
+
+            try {
+                const res = await fetch('/api/habits', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(habit)
+                });
+
+                if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+
+                const newHabit = await res.json();
+                habits.push(newHabit);
+                
+                renderHabits();
+                updateWeekChart();
+                await loadStats();
+                await loadInsights();
+                
+                closeModal();
+                showToast('✅', 'Habit created successfully!');
+                
+                // Clear form
+                document.getElementById('habitName').value = '';
+                document.getElementById('habitDesc').value = '';
+
+            } catch (error) {
+                console.error('Error creating habit:', error);
+                showToast('❌', 'Failed to create habit');
+            }
+        }
+
+        // ==================== MODAL FUNCTIONS ====================
+        function openModal() {
+            document.getElementById('habitModal').classList.add('active');
+            document.getElementById('habitName').focus();
+        }
+
+        function closeModal() {
+            document.getElementById('habitModal').classList.remove('active');
+        }
+
+        // ==================== UI HELPER FUNCTIONS ====================
+        function showToast(icon, message, points) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `
+                <span>${icon} ${message}</span>
+                ${points ? `<span style="color: var(--gold); margin-left: 8px;">${points}</span>` : ''}
+            `;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function spawnSparkles(event) {
+            const emojis = ['✨', '⭐', '🌟', '💫', '🎉'];
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    el.style.position = 'fixed';
+                    el.style.left = (event.clientX + (Math.random() - 0.5) * 80) + 'px';
+                    el.style.top = (event.clientY + (Math.random() - 0.5) * 40) + 'px';
+                    el.style.fontSize = '20px';
+                    el.style.pointerEvents = 'none';
+                    el.style.zIndex = '1000';
+                    el.style.animation = 'floatUp 1s ease-out';
+                    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 1000);
+                }, i * 100);
+            }
+        }
+
+        // Add keyframe animation for sparkles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatUp {
+                0% { opacity: 1; transform: translateY(0) scale(1); }
+                100% { opacity: 0; transform: translateY(-50px) scale(0.5); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Make functions globally available
+        window.openModal = openModal;
+        window.closeModal = closeModal;
+        window.saveHabit = saveHabit;
+        window.toggleHabit = toggleHabit;
+        window.deleteHabit = deleteHabit;
+    </script>
+</body>
+</html>

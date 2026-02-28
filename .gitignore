@@ -1,0 +1,20 @@
+﻿# Compiled files
+target/
+*.class
+*.jar
+*.war
+*.log
+
+# IDE files
+.classpath
+.project
+.settings/
+*.iml
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Data file (optional - you might want to keep this)
+# habit_data.json
